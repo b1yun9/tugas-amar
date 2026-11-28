@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventaris Lab Jaringan TKJ - Amar Husein | XII TKJ 2</title>
+
+    <!-- Favicon (Browser Tab Icon) -->
+    <link rel="icon" type="image/png" href="images/logo-amar.png?v=3.1">
+    <link rel="shortcut icon" href="images/logo-amar.png?v=3.1">
+    <link rel="apple-touch-icon" href="images/logo-amar.png?v=3.1">
+
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Local Font Awesome 6 Icons -->
+    <link rel="stylesheet" href="vendor/fontawesome/all.min.css">
+
+    <!-- Local Bootstrap Icons -->
+    <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.css">
+
+    <!-- Stylesheet with Cache Busting -->
+    <link rel="stylesheet" href="style.css?v=3.1">
+</head>
+<body>
+
+    <!-- ========== SPLASH SCREEN PRELOADER (ANIMASI SAAT BUKA / RELOAD) ========== -->
+    <div class="app-preloader" id="appPreloader">
+        <div class="preloader-content">
+            <div class="preloader-logo-wrap">
+                <div class="preloader-pulse-ring"></div>
+                <img src="images/logo-amar.png?v=3.1" alt="Logo Lab TKJ" class="preloader-logo-img">
+            </div>
+            <h2 class="preloader-title">Inventaris Lab Jaringan TKJ</h2>
+            <p class="preloader-sub">Amar Husein &bull; XII TKJ 2 (03) &bull; Lab Jaringan TKJ</p>
+            <div class="preloader-progress-wrap">
+                <div class="preloader-bar">
+                    <div class="preloader-fill"></div>
+                </div>
+                <span class="preloader-status">Memuat sistem inventaris lab...</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== TOP HEADER (SESUAI REFERENSI SLIDE 2) ========== -->
+    <header class="app-header" id="appHeader">
+        <div class="header-container">
+            <!-- Brand & Identitas Siswa -->
+            <div class="header-brand">
+                <div class="header-logo">
+                    <img src="images/logo-amar.png?v=3.1" alt="Logo Lab TKJ" class="header-logo-img">
+                </div>
+                <div class="brand-text">
+                    <div class="brand-title-wrap">
+                        <h1 class="brand-title">Inventaris Lab Jaringan TKJ</h1>
+                        <span class="sys-badge">
+                            <span class="status-dot"></span>
+                            <span class="sys-text">SYS ONLINE</span> &bull; <span id="liveClock">--:--:-- WIB</span>
+                        </span>
+                    </div>
+                    <p class="brand-subtitle">Amar Husein &bull; XII TKJ 2 (03) &bull; Lab Jaringan TKJ</p>
+                </div>
+            </div>
+
+            <!-- Header Right Actions -->
+            <div class="header-actions">
+                <div class="header-search">
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="globalSearch" placeholder="Cari perangkat lab...">
+                </div>
+
+                <div class="header-btns">
+                    <button class="btn btn-header" id="btnExportTop" title="Ekspor Data ke JSON">
+                        <i class="bi bi-file-earmark-arrow-down"></i>
+                        <span class="btn-text">Ekspor</span>
+                    </button>
+                    <button class="btn btn-header btn-reset" id="btnResetData" title="Reset ke Data Awal">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        <span class="btn-text">Reset</span>
+                    </button>
+                    <button class="btn btn-header btn-primary" id="btnTambahAlatTop" title="Tambah Perangkat Baru">
+                        <i class="bi bi-plus-circle-fill"></i>
+                        <span>Tambah Alat</span>
+                    </button>
+                </div>
+
+                <!-- User Profile Pill -->
+                <div class="user-pill" title="Amar Husein - 03 / XII TKJ 2">
+                    <div class="user-avatar">AH</div>
+                </div>
+
+                <!-- Hamburger (Mobile) -->
+                <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle Menu">
+                    <i class="bi bi-list" id="hamburgerIcon"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer (Muncul saat layar kecil) -->
+        <div class="mobile-drawer" id="mobileDrawer">
+            <div class="mobile-drawer-inner">
+                <div class="mobile-search-box">
+                    <div class="header-search">
+                        <i class="bi bi-search"></i>
+                        <input type="text" id="globalSearchMobile" placeholder="Cari perangkat lab...">
+                    </div>
+                </div>
+                <div class="mobile-action-buttons">
+                    <button class="btn btn-primary w-full" id="btnTambahAlatMobile">
+                        <i class="bi bi-plus-circle-fill"></i> Tambah Perangkat Baru
+                    </button>
+                    <div class="mobile-btn-row">
+                        <button class="btn btn-outline" id="btnExportMobile">
+                            <i class="bi bi-file-earmark-arrow-down"></i> Ekspor JSON
+                        </button>
+                        <button class="btn btn-outline" id="btnResetMobile">
+                            <i class="bi bi-arrow-counterclockwise"></i> Reset Data
+                        </button>
+                    </div>
+                </div>
+                <div class="mobile-profile-bar">
+                    <div class="user-avatar">AH</div>
+                    <div class="mobile-profile-meta">
+                        <span class="name">Amar Husein</span>
+                        <span class="desc">Absen 03 &bull; XII TKJ 2 &bull; Siswa</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========== MAIN CONTENT (ALL-IN-ONE INTEGRATED DASHBOARD & INVENTORY) ========== -->
+    <main class="main-content" id="mainContent">
+
+        <!-- 1. SUMMARY CARDS -->
+        <section class="summary-cards" id="summaryCardsSection">
+            <div class="summary-card">
+                <div class="card-icon bg-tosca">
+                    <i class="bi bi-boxes"></i>
+                </div>
+                <div class="card-info">
+                    <span class="card-label">Total Perangkat</span>
+                    <span class="card-value" id="totalPerangkat">0</span>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="card-icon bg-green">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+                <div class="card-info">
+                    <span class="card-label">Kondisi Baik</span>
+                    <span class="card-value text-green" id="totalBaik">0</span>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="card-icon bg-yellow">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                </div>
+                <div class="card-info">
+                    <span class="card-label">Kurang Baik</span>
+                    <span class="card-value text-yellow" id="totalKurangBaik">0</span>
+                </div>
+            </div>
+            <div class="summary-card">
+                <div class="card-icon bg-red">
+                    <i class="bi bi-x-octagon-fill"></i>
+                </div>
+                <div class="card-info">
+                    <span class="card-label">Kondisi Rusak</span>
+                    <span class="card-value text-red" id="totalRusak">0</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ANALYTICS GRID (SIDE-BY-SIDE ON PC/LAPTOP) -->
+        <section class="analytics-grid" id="analyticsGridSection">
+            <!-- Kolom Kiri: Chart & Progress Bar Kondisi -->
+            <div class="dashboard-section section-kondisi">
+                <div class="section-header">
+                    <h2><i class="bi bi-pie-chart-fill"></i> Kondisi Perangkat Lab</h2>
+                    <span class="section-sub">Visualisasi kelayakan seluruh alat inventaris saat ini</span>
+                </div>
+                <div class="kondisi-content-wrap">
+                    <!-- Chart Donut Ring -->
+                    <div class="chart-box">
+                        <canvas id="kondisiChart"></canvas>
+                        <div class="chart-center-label">
+                            <span class="center-val" id="chartCenterTotal">0</span>
+                            <span class="center-sub">Total Alat</span>
+                        </div>
+                    </div>
+                    <!-- Detail & Progress Bars -->
+                    <div class="progress-wrapper">
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span><i class="bi bi-check-circle-fill text-green"></i> Kondisi Baik</span>
+                                <div>
+                                    <strong id="countBaik">0 unit</strong>
+                                    <span class="progress-pct text-green" id="pctBaik">(0%)</span>
+                                </div>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill bg-green" id="barBaik" style="width:0%"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span><i class="bi bi-exclamation-diamond-fill text-yellow"></i> Kurang Baik (Perlu Servis)</span>
+                                <div>
+                                    <strong id="countKurangBaik">0 unit</strong>
+                                    <span class="progress-pct text-yellow" id="pctKurangBaik">(0%)</span>
+                                </div>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill bg-yellow" id="barKurangBaik" style="width:0%"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <div class="progress-label">
+                                <span><i class="bi bi-x-circle-fill text-red"></i> Rusak Berat</span>
+                                <div>
+                                    <strong id="countRusak">0 unit</strong>
+                                    <span class="progress-pct text-red" id="pctRusak">(0%)</span>
+                                </div>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill bg-red" id="barRusak" style="width:0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan: Kategori Breakdown -->
+            <div class="dashboard-section section-kategori">
+                <div class="section-header">
+                    <h2><i class="bi bi-grid-fill"></i> Distribusi Kategori</h2>
+                    <span class="section-sub">Jumlah perangkat per kategori di laboratorium</span>
+                </div>
+                <div class="kategori-grid" id="kategoriGrid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. ACCORDION FORM TAMBAH/EDIT PERANGKAT -->
+        <section class="accordion-form" id="accordionForm">
+            <button class="accordion-toggle" id="accordionToggle">
+                <span id="accordionTitle">
+                    <i class="bi bi-plus-circle-fill"></i> Tambah Perangkat Baru
+                </span>
+                <i class="fa-solid fa-chevron-down accordion-arrow"></i>
+            </button>
+            <div class="accordion-body" id="accordionBody">
+                <form id="formPerangkat" autocomplete="off">
+                    <input type="hidden" id="editId" value="">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="namaAlat"><i class="bi bi-tag-fill"></i> Nama Alat <span class="req">*</span></label>
+                            <input type="text" id="namaAlat" placeholder="Contoh: Router MikroTik RB951Ui-2HnD" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="kategori"><i class="bi bi-diagram-3-fill"></i> Kategori <span class="req">*</span></label>
+                            <select id="kategori" required>
+                                <option value="">-- Pilih Kategori --</option>
+                                <option value="Router">Router</option>
+                                <option value="Switch">Switch</option>
+                                <option value="Access Point">Access Point</option>
+                                <option value="Kabel & Konektor">Kabel & Konektor</option>
+                                <option value="Komputer / PC">Komputer / PC</option>
+                                <option value="Monitor">Monitor</option>
+                                <option value="Server">Server</option>
+                                <option value="Tools">Tools</option>
+                                <option value="Lainnya">Lainnya</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="kondisi"><i class="bi bi-heart-pulse-fill"></i> Kondisi <span class="req">*</span></label>
+                            <select id="kondisi" required>
+                                <option value="">-- Pilih Kondisi --</option>
+                                <option value="Baik">Baik</option>
+                                <option value="Kurang Baik">Kurang Baik (Perlu Servis)</option>
+                                <option value="Rusak">Rusak</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="merkBrand"><i class="bi bi-building"></i> Merk / Brand</label>
+                            <input type="text" id="merkBrand" placeholder="Contoh: MikroTik, Cisco, Belden">
+                        </div>
+                        <div class="form-group">
+                            <label for="nomorRak"><i class="bi bi-geo-alt-fill"></i> Nomor Rak / Meja</label>
+                            <input type="text" id="nomorRak" placeholder="Contoh: Rak A-02, Meja Lab 4">
+                        </div>
+                        <div class="form-group">
+                            <label for="tahunPengadaan"><i class="bi bi-calendar-event-fill"></i> Tahun Pengadaan</label>
+                            <input type="number" id="tahunPengadaan" placeholder="Contoh: 2023" min="2000" max="2099">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="jumlah"><i class="bi bi-calculator-fill"></i> Jumlah Unit</label>
+                            <input type="number" id="jumlah" placeholder="Contoh: 5" min="1" value="1">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary" id="btnSubmit">
+                            <i class="bi bi-floppy-fill"></i> Simpan Data
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="btnBatal" style="display:none">
+                            <i class="bi bi-x-circle-fill"></i> Batal Edit
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- 4. INVENTARIS DATA TABLE & TOOLBAR -->
+        <section class="inventory-table-section" id="inventoryTableSection">
+            <!-- Table Header Bar -->
+            <div class="table-section-header">
+                <div class="table-title-wrap">
+                    <h2><i class="bi bi-table"></i> Daftar Inventaris Lab</h2>
+                    <span class="table-subtitle" id="tableFilterCount">Memuat data inventaris...</span>
+                </div>
+            </div>
+
+            <!-- Table Toolbar -->
+            <div class="table-toolbar">
+                <div class="toolbar-left">
+                    <div class="filter-group">
+                        <label for="filterKategori"><i class="bi bi-filter"></i> Kategori:</label>
+                        <select id="filterKategori">
+                            <option value="">Semua Kategori</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="filterKondisi"><i class="bi bi-funnel"></i> Kondisi:</label>
+                        <select id="filterKondisi">
+                            <option value="">Semua Kondisi</option>
+                            <option value="Baik">Baik</option>
+                            <option value="Kurang Baik">Kurang Baik</option>
+                            <option value="Rusak">Rusak</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="toolbar-right">
+                    <button class="btn btn-outline btn-sm" id="btnExportTable" title="Ekspor ke JSON">
+                        <i class="bi bi-file-earmark-arrow-down-fill"></i> Ekspor JSON
+                    </button>
+                    <button class="btn btn-outline btn-sm btn-danger" id="btnDeleteSelected" title="Hapus perangkat terpilih" style="display:none">
+                        <i class="bi bi-trash3-fill"></i> Hapus (<span id="selectedCount">0</span>)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Data Table Container -->
+            <div class="table-container">
+                <table class="data-table" id="dataTable">
+                    <thead>
+                        <tr>
+                            <th class="col-check"><input type="checkbox" id="checkAll" title="Pilih Semua"></th>
+                            <th class="col-no">No</th>
+                            <th class="sortable" data-sort="namaAlat">Perangkat & Brand <i class="fa-solid fa-sort"></i></th>
+                            <th class="sortable" data-sort="kategori">Kategori <i class="fa-solid fa-sort"></i></th>
+                            <th class="sortable" data-sort="merkBrand">Merk <i class="fa-solid fa-sort"></i></th>
+                            <th class="sortable" data-sort="kondisi">Kondisi <i class="fa-solid fa-sort"></i></th>
+                            <th class="sortable" data-sort="nomorRak">Lokasi Rak/Meja <i class="fa-solid fa-sort"></i></th>
+                            <th class="sortable" data-sort="tahunPengadaan">Tahun <i class="fa-solid fa-sort"></i></th>
+                            <th class="sortable" data-sort="jumlah">Unit <i class="fa-solid fa-sort"></i></th>
+                            <th class="col-aksi">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
+                <div class="empty-state" id="emptyState" style="display:none">
+                    <i class="bi bi-inbox-fill"></i>
+                    <p>Tidak ada data perangkat ditemukan.</p>
+                    <span>Silakan ubah filter pencarian atau klik <strong>"Tambah Alat"</strong> untuk menambahkan.</span>
+                </div>
+            </div>
+
+            <!-- Pagination Container -->
+            <div class="pagination" id="pagination">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Notification Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Confirm Modal -->
+    <div class="modal-overlay" id="confirmModal">
+        <div class="modal-box">
+            <div class="modal-icon" id="confirmIcon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+            <h3 id="confirmTitle">Konfirmasi Hapus</h3>
+            <p id="confirmMsg">Apakah Anda yakin ingin memproses aksi ini?</p>
+            <div class="modal-actions">
+                <button class="btn btn-secondary" id="confirmCancel">Batal</button>
+                <button class="btn btn-danger" id="confirmOk">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Local Chart.js Library -->
+    <script src="vendor/chart.min.js"></script>
+
+    <!-- Application Script with Cache Busting -->
+    <script src="app.js?v=3.1"></script>
+</body>
+</html>
